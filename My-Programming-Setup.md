@@ -1,56 +1,41 @@
-For Competitive Programming, I use Windows(64-bit). My favourite IDE is [VS-Code]. Along with it, I use [Cygwin] terminal.
+## ☄️ Setup
+- For Competitive Programming, I am using Windows-10 (64-bit).
+- IDE is [VS-Code](https://code.visualstudio.com>), and all the settings are synced using GitHub.
+- For terminal I use [Git Bash](https://git-scm.com/download/win), which comes with git.
 
-I have customised my terminal for faster execution and smooth coding. I have edited ".bashrc" file in the Cygwin folder where it is installed.
+## 🚀 Steps to reproduce
 
-I have added :
+Install [mingw](https://sourceforge.net/projects/mingw/), from the given link. Select all for installation. Click on `Installation` -> `Apply Changes`.
+
+Set the path for Mingw bin in environment variables.
+
+Use `vim ~/.bash_profile` in git bash. Paste the following:
+```bash
+alias comp='function _comp() { g++ -std=c++17 -Wshadow -Wall -o "$1" "$1.cpp" -g; }; _comp'
+alias cp='function _cp() { cd "C:\Users\PINAKI\Desktop\CP"; }; _cp'
 ```
 
-alias brc="source ~/.bashrc"
+Do `source ~/.bash_profile` to apply the changes to the current terminal.
 
-comp()
-{
-	read val;
-	g++ -std=c++14 -Wshadow -Wall -o "$val" "$val.cpp" -O2 -Wno-unused-result;
-}
+Now write `cp` in terminal to reach CP folder (CP folder should be created in Desktop or wherever you want, same must be present in the alias).
 
-home()
-{
-	cd "C:\Users\JohnDoe\Desktop";
-}
-```
-Now you can just type home and will directly go to the desktop in the terminal.
+Create `a.cpp` inside `CP` folder. Write `comp a` to compile `a.cpp`.
 
-I use [Competitive Programming Bot] to generate my files.
+Write `./a` to execute it.
 
-After writing the Cpp file, open the terminal and write : 
-```
-$ comp
-<(name_of_file)(without .cpp)>
-```
-example for test.cpp: 
-```
-$ comp
-test
-```
-After successful compilation, copy the input and write:
-```
-$ cat > in
-<paste the input>
+To take input from file use:
+
+```bash
+cat > a1
+<paste the input> [press shift+ins for pasting in git bash] 
 <ctrl+c>
 ```
-Then write:
+
+Then write to run the program against the taken input:
+
+```bash
+./a < a1
 ```
-$ ./test < in
-```
-Your output will come to your screen.
-
-Happy Coding !!
 
 
-
-
-
-
-[VS-Code]: <https://code.visualstudio.com>
-[Cygwin]: <https://www.cygwin.com>
-[Competitive Programming Bot]: <https://github.com/pinakipb2/Competitive-Programming-Bot>
+### Happy Coding !! 😃
